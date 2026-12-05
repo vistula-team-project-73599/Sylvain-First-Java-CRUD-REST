@@ -1,0 +1,65 @@
+### First-Java-CRUD-REST - manual API tests (IntelliJ IDEA HTTP Client)
+### Start the application first, then click the green arrow next to a request.
+
+@baseUrl = http://localhost:8080/api
+
+### 1. Get all customers (200 OK)
+GET {{baseUrl}}/customers
+
+### 2. Get one customer by id (200 OK)
+GET {{baseUrl}}/customers/1
+
+### 3. Get a customer that does not exist (404 Not Found)
+GET {{baseUrl}}/customers/999
+
+### 4. Create a customer (201 Created + Location header)
+POST {{baseUrl}}/customers
+Content-Type: application/json
+
+{
+  "firstName": "Anna",
+  "lastName": "Nowak",
+  "email": "anna.nowak@example.com"
+}
+
+### 5. Create a customer with invalid data (400 Bad Request)
+POST {{baseUrl}}/customers
+Content-Type: application/json
+
+{
+  "firstName": "",
+  "lastName": "Nowak",
+  "email": "not-an-email"
+}
+
+### 6. Update a customer (200 OK)
+PUT {{baseUrl}}/customers/1
+Content-Type: application/json
+
+{
+  "firstName": "Jack",
+  "lastName": "Bauer",
+  "email": "jack.bauer@ctu.gov"
+}
+
+### 7. Update a customer that does not exist (404 Not Found)
+PUT {{baseUrl}}/customers/999
+Content-Type: application/json
+
+{
+  "firstName": "Nobody",
+  "lastName": "Here",
+  "email": "nobody@example.com"
+}
+
+### 8. Delete a customer (204 No Content)
+DELETE {{baseUrl}}/customers/5
+
+### 9. Filter customers by first or last name (200 OK)
+GET {{baseUrl}}/customers?name=bauer
+
+### 10. Application information (200 OK)
+GET {{baseUrl}}/info
+
+### 11. Statistics - added by my partner via Pull Request
+# GET {{baseUrl}}/customers/statistics

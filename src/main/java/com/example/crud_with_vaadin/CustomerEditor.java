@@ -22,6 +22,7 @@ public class CustomerEditor extends VerticalLayout implements KeyNotifier {
 
     TextField firstName = new TextField("First name");
     TextField lastName = new TextField("Last name");
+    TextField email = new TextField("Email");
 
     Button save = new Button("Save", VaadinIcon.CHECK.create());
     Button cancel = new Button("Cancel");
@@ -34,7 +35,7 @@ public class CustomerEditor extends VerticalLayout implements KeyNotifier {
     public CustomerEditor(CustomerRepository repository) {
         this.repository = repository;
 
-        add(firstName, lastName, actions);
+        add(firstName, lastName, email, actions);
 
         binder.bindInstanceFields(this);
 
